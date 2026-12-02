@@ -13,6 +13,12 @@ class Cuttle < Formula
   license "MIT"
   head "https://github.com/neutrospec/cuttle.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/neutrospec/homebrew-tap/releases/download/cuttle-0.5.1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "21d903fbcfdf6c6c431bcf53b590f243564de4b00d9c0e3ce3a5d6d3011c2727"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f48c2aeb809380c74b51a9876b5ad11123e62a6a843860a254e36fdf22d9b0a1"
+  end
+
   depends_on "go" => :build
   depends_on :macos
 
