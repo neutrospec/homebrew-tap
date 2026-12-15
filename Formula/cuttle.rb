@@ -8,16 +8,10 @@
 class Cuttle < Formula
   desc "Explicit HTTP and HTTPS forward proxy with rule-based routing"
   homepage "https://github.com/neutrospec/cuttle"
-  url "https://github.com/neutrospec/cuttle/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "464656e07071c9ce7d6754f09a5e4cfc54c656b7460cb68ce8fc9799de1ab375"
+  url "https://github.com/neutrospec/cuttle/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "0289840078aee13deb0f800ccbfcd39d8c4a1149b8444daa8756c256e8e6bc81"
   license "MIT"
   head "https://github.com/neutrospec/cuttle.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/neutrospec/homebrew-tap/releases/download/cuttle-0.5.1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "21d903fbcfdf6c6c431bcf53b590f243564de4b00d9c0e3ce3a5d6d3011c2727"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "f48c2aeb809380c74b51a9876b5ad11123e62a6a843860a254e36fdf22d9b0a1"
-  end
 
   depends_on "go" => :build
   depends_on :macos
