@@ -5,8 +5,8 @@ name: brew test-bot
 # Formula/cuttle.rb run it: pushes to main, such as the canopy release bot's,
 # run audit.yml alone, and canopy builds from source by design.
 #
-# The matrix gives the arm64_sequoia and arm64_tahoe bottle tags. A newer
-# macOS pours the newest older tag, and Intel Macs build from source.
+# The matrix gives the arm64_tahoe bottle tag. A newer macOS pours the
+# newest older tag; macOS 15 and older and Intel Macs build from source.
 # xcode-27 (macOS 27) stays out of the matrix: as the only runner newer
 # than every bottle tag, it proves that fallback in install-check.yml.
 # publish.yml uploads the bottles of a bump-cuttle-<version> pull request
@@ -26,7 +26,7 @@ jobs:
   test-bot:
     strategy:
       matrix:
-        os: [macos-15, macos-26]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     permissions:
       actions: read

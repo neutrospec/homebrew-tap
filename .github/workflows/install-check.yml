@@ -3,10 +3,10 @@ name: install check
 # Reproduces an install on another computer after publish.yml: on a clean
 # GitHub-hosted runner, `brew install neutrospec/tap/cuttle` from main must
 # pour a bottle without installing go or building anything, `cuttle version`
-# must print the release version, and `brew test` must pass. macos-15 and
-# macos-26 pour their own tags. xcode-27 runs macOS 27, newer than every
-# bottle tag, and must pour the newest older one. Keep bottle_tag in step
-# with the tests.yml matrix.
+# must print the release version, and `brew test` must pass. macos-26 pours
+# its own tag. xcode-27 runs macOS 27, newer than every bottle tag, and
+# must pour the newest older one. Keep bottle_tag in step with the
+# tests.yml matrix.
 on:
   workflow_dispatch:
     inputs:
@@ -26,8 +26,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            bottle_tag: arm64_sequoia
           - os: macos-26
             bottle_tag: arm64_tahoe
           - os: xcode-27
